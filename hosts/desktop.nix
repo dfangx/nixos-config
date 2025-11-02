@@ -51,8 +51,10 @@
   networking = {
     wg-quick.interfaces = {
       wg0 = {
-        dns = [ "10.200.200.1" ];
-        privateKeyFile = config.age.secrets.wgPrivate.path;
+        dns =  [
+          "10.44.0.1" 
+          "fd48:4c4:7aa9::1"
+        ];
       };
     };
   };

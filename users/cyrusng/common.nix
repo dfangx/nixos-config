@@ -19,6 +19,7 @@ in
   nixvim.enable = true;
   tmux.enable = true;
   xdgCfg.enable = true;
+  password_mgr.enable = false;
 
   home = rec {
     username = "cyrusng";
@@ -73,6 +74,7 @@ in
       immich-cli
       immich-go
       feishin
+      joplin-desktop
     ];
   };
 

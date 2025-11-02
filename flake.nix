@@ -57,7 +57,6 @@
     };
     hyprland-virtual-desktops = {
       url = "github:levnikmyskin/hyprland-virtual-desktops";
-      inputs.hyprland.follows = "hyprland";
     };
     hyprspace = {
       url = "github:KZDKM/Hyprspace";

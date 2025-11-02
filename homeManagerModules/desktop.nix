@@ -148,13 +148,13 @@ in
       #   *.sb-*
       # '';
 
-      gtk = {
-        enable = true;
-        theme = {
-          name = "Nordic";
-          package = pkgs.nordic;
-        };
+    gtk = {
+      enable = true;
+      theme = {
+        name = "Nordic";
+        package = pkgs.nordic;
       };
+    };
     
     qt = {
       enable = true;

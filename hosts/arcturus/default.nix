@@ -38,23 +38,30 @@
   };
 
   networking = {
-    hosts = {
-      "192.168.2.10" = [ "slothpi.duckdns.org" ];
-    };
     wg-quick.interfaces = {
       wg0 = {
-        address = [ "10.200.200.5/32" ] ;
+        address = [ 
+          "10.44.0.4/32" 
+          "fd48:4c4:7aa9::4/128" 
+        ];
+        privateKeyFile = config.age.secrets.wgPrivate.path;
         peers = [
           {
             publicKey = "i2bnqjKWvfdpUDeMDObiivfEvAYoZCTZQfcLjlBDni0=";
             presharedKeyFile = config.age.secrets.wgPsk.path;
             allowedIPs = [ 
               "0.0.0.0/0" 
+              "::/0" 
+              "10.44.0.1/32" 
+              "fd48:4c4:7aa9::1/128"
             ];
-            endpoint = "slothpi.duckdns.org:51820";
+            endpoint = "vpn.slothpi.duckdns.org:51820";
           }
         ];
       };
+    };
+    hosts = {
+      "192.168.2.2" = [ "slothpi.duckdns.org" ];
     };
   };
 
