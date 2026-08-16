@@ -3,8 +3,9 @@
 
   inputs = {
     nixpkgs-wayland.url = "github:nix-community/nixpkgs-wayland";
+    # nixpkgs.url = "github:nixos/nixpkgs//5912c17";
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgsStable.url = "github:nixos/nixpkgs/nixos-25.05";
+    nixpkgsStable.url = "github:nixos/nixpkgs/nixos-26.05";
     systems.url = "github:nix-systems/default";
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -12,7 +13,10 @@
     };
     nix-gaming.url = "github:fufexan/nix-gaming";
     neovim-nix.url = "github:dfangx/nvim-flake";
-    nbfc-linux.url = "github:nbfc-linux/nbfc-linux";
+    nbfc-linux = {
+      url = "github:nbfc-linux/nbfc-linux?dir=pkgbuilds/nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     agenix.url = "github:ryantm/agenix";
     firefly = {
       url = "github:timhae/firefly";
@@ -33,6 +37,7 @@
 
     hyprland = {
       url = "git+https://github.com/hyprwm/Hyprland?submodules=1";
+      # url = "git+https://github.com/hyprwm/Hyprland?rev=dd220efe7b1e292415bd0ea7161f63df9c95bfd3&submodules=1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     hyprgrass = {
@@ -57,7 +62,6 @@
     };
     hyprland-virtual-desktops = {
       url = "github:levnikmyskin/hyprland-virtual-desktops";
-      inputs.hyprland.follows = "hyprland";
     };
     hyprspace = {
       url = "github:KZDKM/Hyprspace";
@@ -74,6 +78,17 @@
     quickshell = {
       url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    stylix = {
+      url = "github:nix-community/stylix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    zen-browser = {
+      url = "github:0xc000022070/zen-browser-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        home-manager.follows = "home-manager";
+      };
     };
   };
 
@@ -118,9 +133,11 @@
       };
       regulus = let
         host = "regulus";
+        system = "x86_64-linux";
+        pkgsStable = nixpkgsStable.legacyPackages.${system};
       in
       nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs host; };
+        specialArgs = { inherit inputs host pkgsStable; };
         modules = [
           ./hosts/${host}
         ];
@@ -174,11 +191,12 @@
         host = "regulus";
         system = "x86_64-linux";
         pkgs = nixpkgs.legacyPackages.${system};
+        pkgsStable = nixpkgsStable.legacyPackages.${system};
       in
       home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
 
-        extraSpecialArgs = { inherit inputs host; };
+        extraSpecialArgs = { inherit inputs host pkgsStable; };
 
         modules = [
           {
