@@ -12,6 +12,7 @@ in
     ./programs/wayland.nix
     ./programs/wallust.nix
     ./programs/zathura.nix
+    ./programs/zen-browser.nix
 
     # Services
     ./services/mako.nix
@@ -32,6 +33,7 @@ in
     mako.enable = lib.mkDefault true;
     gammastep.enable = lib.mkDefault true;
     password_mgr.enable = lib.mkDefault true;
+    zen-browser.enable = lib.mkDefault false;
 
     home = {
       sessionVariables = {
@@ -48,18 +50,19 @@ in
         hunspell
         hunspellDicts.en_CA
         wl-clipboard
-        xorg.xeyes
+        xeyes
         runelite
         wev
-        zoom-us
+        # zoom-us
         rsgain
         yt-dlp
         picard
-        obsidian
+        # obsidian
         pavucontrol
         godot_4
-        keepassxc
-        whatsapp-for-linux
+        karere
+        papirus-icon-theme
+        bitwarden-desktop
       ];
     };
 
@@ -148,28 +151,39 @@ in
       #   *.sb-*
       # '';
 
-    gtk = {
-      enable = true;
-      theme = {
-        name = "Nordic";
-        package = pkgs.nordic;
-      };
-    };
-    
-    qt = {
-      enable = true;
-      platformTheme.name = "qtct";
-      style.name = "kvantum";
-    };
+    # gtk = {
+    #   enable = true;
+    #   theme = {
+    #     name = "Nordic";
+    #     package = pkgs.nordic;
+    #   };
+    # };
+    # 
+    # qt = {
+    #   enable = true;
+    #   platformTheme.name = "qtct";
+    #   qt5ctSettings = {
+    #     Appearance = {
+    #       style = "kvantum";
+    #       icon_theme = "Papirus";
+    #     };
+    #   };
+    #   qt6ctSettings = {
+    #     Appearance = {
+    #       style = "kvantum";
+    #       icon_theme = "Papirus";
+    #     };
+    #   };
+    # };
 
-    xdg.configFile = {
-      "Kvantum/kvantum.kvconfig".text = ''
-        [General]
-        theme=Nordic
-      '';
+    # xdg.configFile = {
+    #   "Kvantum/kvantum.kvconfig".text = ''
+    #     [General]
+    #     theme=Nordic
+    #   '';
 
-      "Kvantum/Nordic".source = "${pkgs.nordic}/share/Kvantum/Nordic";
-    };
+    #   "Kvantum/Nordic".source = "${pkgs.nordic}/share/Kvantum/Nordic";
+    # };
 
     programs.foot = {
       enable = false;  

@@ -20,6 +20,7 @@ in
   tmux.enable = true;
   xdgCfg.enable = true;
   password_mgr.enable = false;
+  themes.enable = true;
 
   home = rec {
     username = "cyrusng";
@@ -69,12 +70,12 @@ in
       bat
       xdg-user-dirs
       unzip
-      # keepassxc
       hledger
       immich-cli
       immich-go
       feishin
       joplin-desktop
+      trilium-desktop
     ];
   };
 
