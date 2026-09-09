@@ -2,12 +2,12 @@
   plugins = {
     treesitter = {
       enable = true;
-      folding = true;
+      folding.enable = true;
       settings = {
         ensure_installed = "all";
         indent.enable = true;
       };
     };
-    treesitter-refactor.enable = true;
+    treesitter-refactor.enable = false;
   };
 }

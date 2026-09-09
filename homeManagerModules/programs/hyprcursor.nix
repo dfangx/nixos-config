@@ -7,6 +7,7 @@ in
   options.hyprcursor.enable = lib.mkEnableOption "Enable hyprcursor";
   config = lib.mkIf config.hyprcursor.enable {
     home.pointerCursor = {
+      enable = true;
       package = pkgs.bibata-cursors;
       name = "Bibata-Modern-Classic";
       size = 24;

@@ -19,6 +19,7 @@ in
   nixvim.enable = true;
   tmux.enable = true;
   xdgCfg.enable = true;
+  themes.enable = true;
 
   home = rec {
     username = "cyrusng";
@@ -68,11 +69,12 @@ in
       bat
       xdg-user-dirs
       unzip
-      # keepassxc
       hledger
       immich-cli
       immich-go
       feishin
+      joplin-desktop
+      trilium-desktop
     ];
   };
 

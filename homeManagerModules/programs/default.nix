@@ -24,6 +24,7 @@
     ./swaylock.nix
     ./dircolors.nix
     ./nixneovim.nix
+    ./stylix.nix
     ./${host}
   ];
 }

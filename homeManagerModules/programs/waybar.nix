@@ -99,7 +99,7 @@
           format-on = "󰂯";
           format = "󰂯";
           tooltip-format = "Bluetooth {status}";
-          on-click = "${lib.getExe' pkgs.util-linux "rfkill"} unblock bluetooth && ${lib.getExe' pkgs.blueberry "blueberry"}";
+          on-click = "${lib.getExe' pkgs.util-linux "rfkill"} unblock bluetooth && ${lib.getExe pkgs.bluejay}";
           on-right-click = "${lib.getExe' pkgs.util-linux "rfkill"} block bluetooth";
         };
         "hyprland/workspaces" = {
