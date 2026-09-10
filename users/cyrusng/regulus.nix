@@ -1,14 +1,12 @@
-{ pkgs, inputs, ... }:
+{ pkgs, inputs, lib, ... }:
 {
   imports = [
     ./common.nix
   ];
 
   desktop.enable = true;
-
-  nixpkgs.config.permittedInsecurePackages = [
-    "googleearth-pro-7.3.6.10201"
-  ];
+  firefox.enable = false;
+  zen-browser.enable = true;
 
   home = {
     packages = let
@@ -17,14 +15,11 @@
       };
     in
     with pkgs; [
-      lutris
       heroic
       protonup-qt
-      wineWowPackages.waylandFull
+      wineWow64Packages.waylandFull
       thunderbird
-      krita
       immich-machine-learning
-      hexchat
       qS
     ];
   };
@@ -34,6 +29,7 @@
       autoconnect = ["qemu:///system"];
       uris = ["qemu:///system"];
     };
+    "org/gnome/desktop/interface".color-scheme = lib.mkForce "prefer-dark";
   };
 
 xdg.configFile."quickshell/shell.qml".source = ./quickshell/shell.qml;
