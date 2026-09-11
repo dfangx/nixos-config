@@ -163,10 +163,6 @@
     polkit.enable = true;
   };
 
-  systemd.sleep.extraConfig = ''
-    HibernateDelaySec=2h
-  '';
-
   services = {
     ananicy = {
       enable = true;
