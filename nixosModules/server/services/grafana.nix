@@ -38,6 +38,7 @@ in
           security = {
             admin_user = "cyrusng";
             admin_password = "$__file{${config.age.secrets.grafanaAdmin.path}}";
+            secret_key = "SW2YcwTIb9zpOOhoPsMm";
           };
         };
         provision = {

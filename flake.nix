@@ -32,7 +32,10 @@
       url = "github:nix-community/nixvim";
       # inputs.nixpkgs.follows = "nixpkgs";
     };
-    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware/master";
+      inputs.nixpkgs.follows = "nixpkgsStable";
+    };
     nur.url = "github:nix-community/NUR";
 
     hyprland = {
@@ -76,7 +79,7 @@
 
     authentik.url = "github:nix-community/authentik-nix";
     quickshell = {
-      url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
+      url = "github:quickshell-mirror/quickshell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     stylix = {
@@ -90,6 +93,7 @@
         home-manager.follows = "home-manager";
       };
     };
+    joplin-server.url = "github:Apollo-sudo767/joplin-server-flake";
   };
 
   outputs = { systems, nixvim, nixpkgs, nixpkgsStable, home-manager, self, ... }@inputs:
@@ -118,7 +122,6 @@
             ];
           }
           inputs.agenix.nixosModules.default
-          inputs.hyprland.nixosModules.default
           ./hosts/cykrotop/configuration.nix
         ];
       };

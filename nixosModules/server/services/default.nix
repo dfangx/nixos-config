@@ -28,5 +28,6 @@
     ./glances.nix
     ./baikal.nix
     ./jellyfin.nix
+    ./ftp.nix
   ];
 }

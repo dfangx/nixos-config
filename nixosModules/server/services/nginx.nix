@@ -24,7 +24,9 @@ in
     security.acme = {
       defaults = {
         email = "cyrus.ng@protonmail.com";
-        credentialsFile = config.age.secrets.duckdns.path;
+        credentialFiles = {
+          "DUCKDNS_TOKEN_FILE" = config.age.secrets.duckdns.path;
+        };
         dnsProvider = "duckdns";
       };
       acceptTerms = true;
@@ -33,6 +35,7 @@ in
           dnsProvider = "duckdns";
           extraDomainNames = [
             "*.${hostName}.${domain}"
+            "*.pictures.${hostName}.${domain}"
           ];
         };
       };
@@ -44,6 +47,15 @@ in
       recommendedTlsSettings = true;
       recommendedGzipSettings = true;
       recommendedOptimisation = true;
+      checkConfig.skips = [
+        # all headers are redefined in full, no option to define inherit
+        # behavior for proxy_set_header exists
+        "proxy_set_header_redefinition"
+        "default_server_flag"
+        "try_files_is_evil_too"
+        "proxy_buffering_off"
+        "ssl_ecdh_curve"
+      ];
     };
   };
 }

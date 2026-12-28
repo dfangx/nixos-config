@@ -1,4 +1,4 @@
-{ inputs, config, lib, ... }:
+{ inputs, pkgs, config, lib, ... }:
 let
   inherit (config.networking) domain hostName;
   fqdn = "auth.${hostName}.${domain}";
@@ -17,6 +17,7 @@ in
     };
 
     services = {
+      postgresql.package = pkgs.postgresql_16;
       authentik = {
         enable = true;
         environmentFile = config.age.secrets.authentik.path;
