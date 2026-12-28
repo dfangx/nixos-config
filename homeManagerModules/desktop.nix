@@ -63,6 +63,7 @@ in
         karere
         papirus-icon-theme
         bitwarden-desktop
+        protonplus
       ];
     };
 

@@ -8,6 +8,5 @@
         indent.enable = true;
       };
     };
-    treesitter-refactor.enable = false;
   };
 }

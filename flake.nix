@@ -122,7 +122,6 @@
             ];
           }
           inputs.agenix.nixosModules.default
-          inputs.hyprland.nixosModules.default
           ./hosts/cykrotop/configuration.nix
         ];
       };

@@ -54,11 +54,12 @@
             reddit-enhancement-suite
             ublock-origin
             bitwarden
+            sponsorblock
           ];
           isDefault = true;
           id = 0;
           search = {
-            default = "brave";
+            default = "ddg";
             force = true;
             engines = {
               "searXNG" = {
