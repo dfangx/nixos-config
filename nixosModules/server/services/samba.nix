@@ -66,6 +66,7 @@
           homes = {
             browseable = "no";
             writable = "yes";
+            "hide dot files" = "no";
           };
         };
       };

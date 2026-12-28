@@ -104,10 +104,10 @@ in
       groups.music = { };
     };
 
-    system.activationScripts.makeMusicDir = lib.stringAfter [ "var" ] ''
-      mkdir -p ${config.services.navidrome.settings.MusicFolder}
-      chown nextcloud:music ${config.services.navidrome.settings.MusicFolder}
-      chmod 770 ${config.services.navidrome.settings.MusicFolder}
-    '';
+    # system.activationScripts.makeMusicDir = lib.stringAfter [ "var" ] ''
+    #   mkdir -p ${config.services.navidrome.settings.MusicFolder}
+    #   chown nextcloud:music ${config.services.navidrome.settings.MusicFolder}
+    #   chmod 770 ${config.services.navidrome.settings.MusicFolder}
+    # '';
   };
 }

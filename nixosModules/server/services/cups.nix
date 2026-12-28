@@ -11,6 +11,7 @@ in
       allowedTCPPorts = [ 631 ];
     };
 
+    nixpkgs.config.allowUnfree = true;
     services = {
       avahi = {
         enable = true;
@@ -28,7 +29,7 @@ in
           # samsung-unified-linux-driver 
           splix
           gutenprint
-          # cnijfilter2
+          cnijfilter2
           foomatic-db-ppds
         ];
         browsing = true;
