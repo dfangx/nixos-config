@@ -1,7 +1,7 @@
 { inputs, config, lib, pkgs, ... }:
 {
   imports = [
-    inputs.nixvim.homeManagerModules.nixvim
+    inputs.nixvim.homeModules.nixvim
   ];
 
   options.nixvim.enable = lib.mkEnableOption "Enable nixvim";

@@ -4,8 +4,8 @@
   config = lib.mkIf config.git.enable {
     programs.git = {
       enable = true;
-      userName = "dfangx";
-      userEmail = "github.oxfrj2ct@bged98.anonaddy.com";
+      settings.user.name = "dfangx";
+      settings.user.email = "github.oxfrj2ct@bged98.anonaddy.com";
     };
   };
 }

@@ -12,8 +12,8 @@
         "--info=inline"
         "--border"
       ];
-      changeDirWidgetCommand = "fd -t d . ${config.home.homeDirectory}";
-      fileWidgetCommand = config.programs.fzf.defaultCommand;
+      changeDirWidget.command = "fd -t d . ${config.home.homeDirectory}";
+      fileWidget.command = config.programs.fzf.defaultCommand;
     };
   };
 }

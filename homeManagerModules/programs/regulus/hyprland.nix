@@ -4,13 +4,33 @@
     wayland.windowManager.hyprland = {
       settings = {
         monitor = [
-          "DP-1,2560x1440@170.02Hz,0x0,1"
-          "DP-3,2560x1440@170.02Hz,2560x0,1"
-          "desc:Technical Concepts Ltd Beyond TV 0x00010000,3840x2160@60.0Hz,auto-right,2.6666667,vrr,0"
+          {
+            output = "DP-1";
+            mode = "2560x1440@170.02Hz";
+            position = "0x0";
+            scale = "1";
+          }
+          {
+            output = "DP-3";
+            mode = "2560x1440@170.02Hz";
+            position = "2560x0";
+            scale = "1";
+          }
+          {
+            output = "desc:Technical Concepts Ltd Beyond TV 0x00010000";
+            mode = "3840x2160@60.0Hz";
+            position = "auto-right";
+            scale = "2.6666667";
+            vrr = 0;
+          }
         ];
 
-        workspace = [
-          "10,monitor:desc:Technical Concepts Ltd Beyond TV 0x00010000,default:true"
+        workspace_rule = [
+          {
+            workspace = "10";
+            monitor = "desc:Technical Concepts Ltd Beyond TV 0x00010000";
+            default = true;
+          }
         ]
         ++
         (
@@ -24,14 +44,32 @@
             in [
               (
               if (ws == 1)
-              then "${builtins.toString ws}, monitor:DP-1, default:true"
+              then 
+                {
+                  workspace = "${builtins.toString ws}";
+                  monitor = "DP-1";
+                  default = true;
+                }
               else 
                 if (ws == 2)
-                then "${builtins.toString ws}, monitor:DP-3, default:true"
+                then 
+                  {
+                    workspace = "${builtins.toString ws}";
+                    monitor = "DP-3";
+                    default = true;
+                  }
                 else 
                   if (ws / 2 * 2 == ws)
-                  then "${builtins.toString ws}, monitor:DP-3"
-                  else "${builtins.toString ws}, monitor:DP-1"
+                  then
+                    {
+                      workspace = "${builtins.toString ws}";
+                      monitor = "DP-3";
+                    }
+                  else
+                    {
+                      workspace = "${builtins.toString ws}";
+                      monitor = "DP-1";
+                    }
               )
             ]
           )

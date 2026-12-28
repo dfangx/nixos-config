@@ -53,6 +53,15 @@
   networking = {
     hostName = host;
     wireless.iwd.enable = true;
+    wireless.dbusControlled = true;
+    networkmanager = {
+      enable = true;
+      wifi.backend = "iwd";
+      dns = "none";
+    };
+    useDHCP = false;
+    dhcpcd.enable = false;
+    nameservers = [ "192.168.2.2" ];
   };
 
   # Set your time zone.
@@ -64,7 +73,7 @@
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.cyrusng = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "video" ]; 
+    extraGroups = [ "wheel" "video" "networkmanager" ]; 
     hashedPassword = "$y$j9T$XgXobCeRJMzoHs79Qh/wN1$d/PKmABq92qsGEkNUv7oC9.zgr.SxvgmIkIgkS7nXE7";
     uid = 1000;
   };
@@ -95,8 +104,12 @@
 
   services = {
     logind = {
-      killUserProcesses = true;
-      powerKey = "suspend";
+      settings = {
+        Login = {
+          KillUserProcesses = true;
+          HandlePowerKey = "suspend";
+        };
+      };
     };
     sshd.enable = true;
   };

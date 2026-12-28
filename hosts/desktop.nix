@@ -12,6 +12,17 @@
     ./${host}/hardware-configuration.nix
   ];
 
+  nix = {
+    settings = {
+      substituters = [
+        "https://hyprland.cachix.org"
+      ];
+      trusted-public-keys = [
+        "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
+      ];
+    };
+  };
+
   nixpkgs = {
     config.allowUnfreePredicate = (pkg: true);
     overlays = [
@@ -150,15 +161,11 @@
     polkit.enable = true;
   };
 
-  systemd.sleep.extraConfig = ''
-    HibernateDelaySec=2h
-  '';
-
   services = {
     ananicy = {
       enable = true;
       package = pkgs.ananicy-cpp;
-      rulesProvider = pkgs.ananicy-cpp;
+      rulesProvider = pkgs.ananicy-rules-cachyos;
       extraRules = [
         {
           "name" = "gamescope";
@@ -174,12 +181,12 @@
     };
     kmscon = {
       enable = false;
-      hwRender = true;
+      config.hwRender = true;
     };
     greetd = {
       enable = true;
       settings.default_session = {
-        command = "${pkgs.greetd.tuigreet}/bin/tuigreet --time --asterisks --issue --remember --remember-session";
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --asterisks --issue --remember --remember-session --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions";
       };
     };
     pipewire = {
